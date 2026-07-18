@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>AI Test Environment - VR</title>
+    <!-- Main A-Frame VR library -->
+    <script src="https://aframe.io"></script>
+    <!-- Environment extension for easy grass generation -->
+    <script src="https://unpkg.com"></script>
+  </head>
+  <body>
+
+    <!-- A-Scene automatically provides the "Enter VR" button in the bottom right corner -->
+    <a-scene environment="preset: forest; groundColor: #2ecc71; grid: none; playArea: 1; dressingAmount: 0">
+      
+      <!-- ASSETS: Defining reuseable shapes -->
+      <a-assets>
+        <!-- A reuseable white glove hand model group -->
+        <a-mixin id="glove" 
+                 geometry="primitive: sphere; radius: 0.06; vertexColors: face" 
+                 material="color: #ffffff; roughness: 1"
+                 shadow></a-mixin>
+        <a-mixin id="glove-cuff" 
+                 geometry="primitive: cylinder; radius: 0.05; height: 0.04" 
+                 material="color: #f5f5f5; roughness: 1"></a-mixin>
+      </a-assets>
+
+      <!-- LIGHTING -->
+      
+      
+
+      <!-- PLAYER CAMERA & TRACKED WHITE GLOVE HANDS -->
+      
+        
+        
+        <!-- Left Glove Controller Hand -->
+        
+          
+            <!-- Thumb indicator bump -->
+            
+            <!-- Glove Cuff -->
+            
+          
+        
+
+        <!-- Right Glove Controller Hand -->
+        
+          
+            <!-- Thumb indicator bump -->
+            
+            <!-- Glove Cuff -->
+            
+          
+        
+      
+
+      <!-- THE WEAPONS & FOOD TABLE -->
+      <!-- Wooden Table Base -->
+      <a-box id="table" position="0 0.75 -1.5" width="2" height="0.1" depth="1" color="#8B4513" shadow>
+        <!-- Table Legs -->
+        <a-cylinder position="-0.9 -0.4 -0.4" radius="0.04" height="0.75" color="#5C2E0B"></a-cylinder>
+        <a-cylinder position="0.9 -0.4 -0.4" radius="0.04" height="0.75" color="#5C2E0B"></a-cylinder>
+        <a-cylinder position="-0.9 -0.4 0.4" radius="0.04" height="0.75" color="#5C2E0B"></a-cylinder>
+        <a-cylinder position="0.9 -0.4 0.4" radius="0.04" height="0.75" color="#5C2E0B"></a-cylinder>
+
+        <!-- TABLE ITEMS: GUNS (Blocky Sci-Fi Blasters) -->
+        
+          <a-box width="0.25" height="0.06" depth="0.04" color="#2c3e50"></a-box>
+          <a-box width="0.05" height="0.12" depth="0.03" color="#34495e" position="-0.08 -0.06 0" rotation="0 0 -15"></a-box>
+          <a-box width="0.08" height="0.02" depth="0.02" color="#e74c3c" position="0.08 0.01 0"></a-box>
+        
+
+        
+          <a-box width="0.2" height="0.05" depth="0.04" color="#7f8c8d"></a-box>
+          <a-box width="0.04" height="0.1" depth="0.03" color="#2c3e50" position="-0.06 -0.05 0"></a-box>
+        
+
+        <!-- TABLE ITEMS: SWORDS (Katana and Broadsword styles) -->
+        
+          <a-box width="0.6" height="0.03" depth="0.01" color="#dcdde1"></a-box> <!-- Blade -->
+          <a-cylinder radius="0.03" height="0.01" color="#e1b12c" rotation="90 0 0" position="-0.3 0 0"></a-cylinder> <!-- Guard -->
+          <a-cylinder radius="0.015" height="0.15" color="#2f3640" rotation="0 0 90" position="-0.38 0 0"></a-cylinder> <!-- Hilt -->
+        
+
+        
+          <a-box width="0.5" height="0.04" depth="0.01" color="#718093"></a-box> <!-- Heavy Blade -->
+          <a-box width="0.02" height="0.12" depth="0.02" color="#e1b12c" position="-0.25 0 0"></a-box> <!-- Guard -->
+          <a-cylinder radius="0.015" height="0.12" color="#353b48" rotation="0 0 90" position="-0.31 0 0"></a-cylinder> <!-- Handle -->
+        
+
+        <!-- TABLE ITEMS: FOOD (Apples & Popcorn Bucket) -->
+        <a-sphere id="food-apple" position="-0.05 0.1 0.2" radius="0.05" color="#e74c3c"></a-sphere>
+        
+        
+          <!-- Popcorn Bucket -->
+          <a-cylinder radius="0.06" height="0.15" color="#ffffff" segments-radial="8">
+            <!-- Red stripes around bucket -->
+            <a-transparent-striped-texture-placeholder></a-transparent-striped-texture-placeholder>
+          </a-cylinder>
+          <!-- Popcorn top puff -->
+          <a-sphere position="0 0.08 0" radius="0.06" color="#f1c40f"></a-sphere>
+        
+      </a-box>
+
+      <!-- TEST DUMMIES (Target Practice Dummies) -->
+      <!-- Dummy 1: Center Target -->
+      
+        <a-cylinder radius="0.02" height="1.8" color="#7f8c8d"></a-cylinder> <!-- Stand pole -->
+        <a-box width="0.4" height="0.7" depth="0.2" color="#d35400" position="0 1.2 0" shadow> <!-- Torso -->
+          <!-- Target bullseye marking -->
+          <a-cylinder radius="0.1" height="0.01" color="#ffffff" rotation="90 0 0" position="0 0 0.11"></a-cylinder>
+          <a-cylinder radius="0.04" height="0.02" color="#e74c3c" rotation="90 0 0" position="0 0 0.11"></a-cylinder>
+        </a-box> 
+        <a-sphere radius="0.12" color="#f39c12" position="0 1.7 0"></a-sphere> <!-- Head -->
+      
+
+      <!-- Dummy 2: Left Side Target -->
+      
+        <a-cylinder radius="0.02" height="1.8" color="#7f8c8d"></a-cylinder>
+        <a-box width="0.4" height="0.7" depth="0.2" color="#d35400" position="0 1.2 0" shadow></a-box>
+        <a-sphere radius="0.12" color="#f39c12" position="0 1.7 0"></a-sphere>
+      
+
+      <!-- Dummy 3: Right Side Target -->
+      
+        <a-cylinder radius="0.02" height="1.8" color="#7f8c8d"></a-cylinder>
+        <a-box width="0.4" height="0.7" depth="0.2" color="#d35400" position="0 1.2 0" shadow></a-box>
+        <a-sphere radius="0.12" color="#f39c12" position="0 1.7 0"></a-sphere>
+      
+
+    </a-scene>
+  </body>
+    </html>
+  
